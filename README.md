@@ -4,7 +4,7 @@
 
 Wawona's [waypipe](https://gitlab.freedesktop.org/mstoeckl/waypipe) port for remote
 Wayland display, cross-compiled for Apple platforms (IOSurface + Mach-port transport)
-and Android (AHardwareBuffer GBM via wwn-iland, same #86 high-bit modifier).
+and Android (AHardwareBuffer GBM via iLand, same #86 high-bit modifier).
 
 Patch-overlay model: pristine waypipe `v0.11.0` is pinned in `waypipe-src.nix` and
 patched at build time (`patch-waypipe-source.sh`, `patch-waypipe-android.sh`).
@@ -47,7 +47,7 @@ which waypipe
 ## Wawona Swinging Bridge remote forwarding
 
 See Wawona docs for Swinging Bridge. Buffer transport prefers zero-copy dmabuf
-(IOSurface on macOS, `AHardwareBuffer` on Android via wwn-iland GBM — same #86
+(IOSurface on macOS, `AHardwareBuffer` on Android via iLand GBM — same #86
 high-bit modifier convention). **Disable GPU** forces SHM/`--no-gpu`.
 
 ## License

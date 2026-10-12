@@ -72,7 +72,7 @@ let
   ffmpeg = buildModule.buildForIOS "ffmpeg" { inherit simulator; };
   iland =
     if allowGpu then buildModule.buildForIOS "iland" { inherit simulator; } else null;
-  # Apple mobile is in-process/static: use wwn-iland's exact MoltenVK slice.
+  # Apple mobile is in-process/static: use iland's exact MoltenVK slice.
   # Never pull the host macOS nixpkgs Vulkan loader into an iOS/xrOS link.
   vulkan-loader =
     if !allowGpu then null

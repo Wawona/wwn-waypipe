@@ -1,7 +1,7 @@
 #!/bin/bash
-# Wire waypipe GBM fallback to wwn-iland (#86 IOSurface/AHB).
+# Wire waypipe GBM fallback to iLand (#86 IOSurface/AHB).
 set -e
-# Apple + Android GPU targets use waypipe's real GBM fallback over wwn-iland.
+# Apple + Android GPU targets use waypipe's real GBM fallback over iLand.
 # Buffer identity is carried in iland's private high-bit modifier (IOSurface ID
 # on Apple, AHB registry id on Android — #86). The placeholder fd only satisfies
 # the linux-dmabuf wire shape. Both endpoints are in-process, so lookup imports

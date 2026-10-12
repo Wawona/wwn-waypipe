@@ -9,10 +9,10 @@
     wwn-toolchain.inputs.nixpkgs.follows = "nixpkgs";
     wwn-toolchain.inputs.rust-overlay.follows = "rust-overlay";
     # Graphics implementations (ANGLE/SwiftShader/ICDs) are owned by L1 iland.
-    wwn-iland.url = "https://flakehub.com/f/Wawona/wwn-iland/*";
-    wwn-iland.inputs.nixpkgs.follows = "nixpkgs";
-    wwn-iland.inputs.rust-overlay.follows = "rust-overlay";
-    wwn-iland.inputs.wwn-toolchain.follows = "wwn-toolchain";
+    iland.url = "https://flakehub.com/f/Wawona/iLand/*";
+    iland.inputs.nixpkgs.follows = "nixpkgs";
+    iland.inputs.rust-overlay.follows = "rust-overlay";
+    iland.inputs.wwn-toolchain.follows = "wwn-toolchain";
     # SSH stack (libssh2 + streamlocal patch used by the iOS in-process
     # transport) lives in wwn-ssh since it was split out of wwn-toolchain.
     wwn-ssh.url = "https://flakehub.com/f/Wawona/wwn-ssh/*";
@@ -21,7 +21,7 @@
     wwn-ssh.inputs.wwn-toolchain.follows = "wwn-toolchain";
   };
 
-  outputs = { self, nixpkgs, rust-overlay, wwn-toolchain, wwn-iland, wwn-ssh, ... }:
+  outputs = { self, nixpkgs, rust-overlay, wwn-toolchain, iland, wwn-ssh, ... }:
     let
       darwinSystems = [ "x86_64-darwin" "aarch64-darwin" ];
       linuxSystems = [ "x86_64-linux" "aarch64-linux" ];
@@ -75,7 +75,7 @@
             inherit pkgs;
             registry =
               baseRegistry
-              // wwn-iland.registryFragment
+              // iland.registryFragment
               // wwn-ssh.registryFragment
               // self.registryFragment;
           };

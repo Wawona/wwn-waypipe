@@ -39,7 +39,7 @@ PY
 fi
 
 # wrap-gbm: keep real bindgen; Android resolves symbols from statically linked
-# wwn-iland (Library::this()) via the ILAND GBM patch below — same as Apple.
+# iLand (Library::this()) via the ILAND GBM patch below — same as Apple.
 # (Do not stub wrap-gbm/build.rs here.)
 
 # wrap-zstd: minimal bindings (same as iOS, no bindgen)
@@ -348,7 +348,7 @@ if [ -f "src/compress.rs" ]; then
   echo "✓ Fixed compress.rs pointer casts"
 fi
 
-# GBM: keep real src/gbm.rs — wired to wwn-iland AHB (#86) by ILAND GBM patch.
+# GBM: keep real src/gbm.rs — wired to iLand AHB (#86) by ILAND GBM patch.
 # (Do not stub gbm.rs here.)
 
 # Stub out video.rs — Android doesn't use Vulkan Video / FFmpeg codec
@@ -437,7 +437,7 @@ VIDEO_STUB
   echo "✓ Stubbed video.rs"
 fi
 
-# Wire real GBM against wwn-iland AHB (#86).
+# Wire real GBM against iLand AHB (#86).
 # Prefer colocated helper (waypipe-patched-src copies it next to patch.sh).
 if [ -f ./patch-waypipe-iland-gbm.sh ]; then
   # shellcheck source=/dev/null

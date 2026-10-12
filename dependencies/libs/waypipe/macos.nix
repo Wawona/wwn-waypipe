@@ -308,7 +308,7 @@ pub const DRM_FORMAT_XBGR8888: u32 = 0x34324258;
 
 const IOSURFACE_PIXEL_FORMAT_BGRA: u32 = 0x42475241;
 
-/// Wawona / wwn-iland #86: high bit set => IOSurface id in low 63 bits.
+/// Wawona / iland #86: high bit set => IOSurface id in low 63 bits.
 pub const IOSURFACE_MODIFIER_BASE: u64 = 0x8000_0000_0000_0000;
 /// Modifiers we accept when creating buffers for Wawona (IOSurface #86).
 pub static SUPPORTED_MODIFIERS: [u64; 1] = [IOSURFACE_MODIFIER_BASE];
@@ -522,7 +522,7 @@ pub fn create_macos_dmabuf(
     let owned_fd: OwnedFd = unsafe { OwnedFd::from_raw_fd(std::os::unix::io::IntoRawFd::into_raw_fd(dummy_fd)) };
     
     let id = unsafe { IOSurfaceGetID(buf.iosurface) };
-    // Embed IOSurface ID in modifier (#86 / wwn-iland + Wawona import).
+    // Embed IOSurface ID in modifier (#86 / iland + Wawona import).
     let modifier = IOSURFACE_MODIFIER_BASE | (id as u64);
     
     let plane = AddDmabufPlane {

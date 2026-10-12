@@ -181,7 +181,7 @@ echo "✓ Cargo.lock written to match cargoLock"
 echo "=== Patching waypipe wrappers for iOS ==="
 
 # Keep wrap-gbm's generated bindings. Apple GPU targets resolve the symbols
-# from statically linked wwn-iland; the IOSurface patch below changes only the
+# from statically linked iLand; the IOSurface patch below changes only the
 # generated loader, not the GBM API surface.
 
 # wrap-ffmpeg: make dynamic loader usable for static-only iOS builds
@@ -1121,7 +1121,7 @@ else:
     print("WARNING: Could not find setup_video body start in video.rs")
 
 # --- 3. GBM remains enabled on Apple GPU targets. A later patch binds the
-# wrapper to current-process wwn-iland symbols and uses IOSurface-backed BOs.
+# wrapper to current-process iLand symbols and uses IOSurface-backed BOs.
 print("✓ Keeping GBM fallback enabled for iland IOSurface transport")
 
 # --- 4. Preserve runtime no_gpu policy on Apple mobile ---
@@ -1311,7 +1311,7 @@ for rust_file in src/mainloop.rs src/tracking.rs; do
   fi
 done
 
-# Wire real GBM against wwn-iland IOSurface/AHB (#86).
+# Wire real GBM against iLand IOSurface/AHB (#86).
 if [ -f ./patch-waypipe-iland-gbm.sh ]; then
   # shellcheck source=/dev/null
   source ./patch-waypipe-iland-gbm.sh

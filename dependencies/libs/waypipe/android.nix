@@ -339,7 +339,7 @@ rustPlatform.buildRustPackage {
         # Copy generated Cargo.lock
         cp ${updatedCargoLockFile} Cargo.lock
 
-        # Wire real GBM against wwn-iland AHB (#86) — same as Apple mobile.
+        # Wire real GBM against iland AHB (#86) — same as Apple mobile.
         cp ${./patch-waypipe-iland-gbm.sh} ./patch-waypipe-iland-gbm.sh
         chmod +x ./patch-waypipe-iland-gbm.sh
         # shellcheck source=/dev/null
